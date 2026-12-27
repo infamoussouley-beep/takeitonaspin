@@ -299,6 +299,10 @@
     const card = $('swipeStage')&&$('swipeStage').querySelector('.swipe-card');
     if(card) flyOut(card,-1);
   });
+  if($('swipeInfoBtn')) $('swipeInfoBtn').addEventListener('click', ()=>{
+    const card = $('swipeStage')&&$('swipeStage').querySelector('.swipe-card');
+    if(card) openListing(card.dataset.carId);
+  });
   if($('swipeRestartBtn')) $('swipeRestartBtn').addEventListener('click', ()=>{
     resetSkipped(); store('tias_saved',[]); initSwipe();
   });
@@ -615,6 +619,11 @@
     hideSplash();
     renderProfile();
   });
+
+  // Service worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }
 
   // Show splash only if not already signed in
   if(getUser()) hideSplash();
